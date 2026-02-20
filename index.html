@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İnce Bağırsak: Sindirim ve Emilim | Naci Karhan Özel Serisi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        .naci-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 1);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-box {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .option-box:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+
+        .correct { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #166534 !important; }
+        .wrong { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+        .selected-item { border-color: #3b82f6 !important; background-color: #eff6ff !important; ring: 2px; ring-color: #3b82f6; }
+
+        .progress-bar { transition: width 0.5s ease-in-out; }
+        
+        @keyframes badge-pop {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .badge-active { animation: badge-pop 0.6s ease-out forwards; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div id="app" class="max-w-xl mx-auto min-h-screen flex flex-col p-4">
+        
+        <!-- SECTION 1: GİRİŞ (Splash) -->
+        <div id="intro-screen" class="flex-1 flex flex-col items-center justify-center space-y-6 py-10">
+            <div class="text-center space-y-2">
+                <div class="inline-block p-4 bg-blue-100 rounded-3xl mb-4">
+                    <i class="fas fa-vial text-4xl text-blue-600"></i>
+                </div>
+                <h1 class="text-4xl font-bold tracking-tight text-slate-900 leading-tight">İnce Bağırsak<br><span class="text-blue-600 text-2xl text-center block">Sindirim ve Emilim</span></h1>
+                <p class="text-slate-500 font-medium italic text-sm">"Sınavda çıkacak o detayı burada yakala!"</p>
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em] pt-3">Tasarım: Naci Karhan</p>
+            </div>
+
+            <!-- Soru Dağılımı ve Bilgilendirme -->
+            <div class="glass-card w-full p-6 rounded-3xl space-y-4">
+                <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest border-b pb-2">Soru Dağılımı ve Tipleri</h2>
+                
+                <div class="grid gap-3">
+                    <div class="flex items-center gap-4 p-3 bg-white rounded-xl border border-slate-100">
+                        <span class="bg-blue-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">5</span>
+                        <div>
+                            <p class="text-sm font-bold text-slate-800 uppercase">Çoktan Seçmeli (MCQ)</p>
+                            <p class="text-xs text-slate-500 leading-tight">Klasik 5 seçenekli, bilgi ve yorum odaklı test soruları.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 p-3 bg-white rounded-xl border border-slate-100">
+                        <span class="bg-indigo-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">5</span>
+                        <div>
+                            <p class="text-sm font-bold text-slate-800 uppercase">Çoklu Seçim</p>
+                            <p class="text-xs text-slate-500 leading-tight">Maddeli öncülleri analiz etme ve birden fazla doğruyu bulma.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 p-3 bg-white rounded-xl border border-slate-100">
+                        <span class="bg-emerald-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">5</span>
+                        <div>
+                            <p class="text-sm font-bold text-slate-800 uppercase">Doğru / Yanlış</p>
+                            <p class="text-xs text-slate-500 leading-tight">Kavram yanılgılarını ayırt etmeyi sağlayan hızlı mantık soruları.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 p-3 bg-white rounded-xl border border-slate-100">
+                        <span class="bg-orange-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">5</span>
+                        <div>
+                            <p class="text-sm font-bold text-slate-800 uppercase">Eşleştirme</p>
+                            <p class="text-xs text-slate-500 leading-tight">Enzim-Substrat veya Hormon-Hedef Organ ilişkisini kurma.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 p-3 bg-white rounded-xl border border-slate-100">
+                        <span class="bg-purple-600 text-white w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0">5</span>
+                        <div>
+                            <p class="text-sm font-bold text-slate-800 uppercase">Sıralama</p>
+                            <p class="text-xs text-slate-500 leading-tight">Süreçlerin (sindirim-emilim yolu) kronolojik akışını kavrama.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-2xl text-[12px] leading-tight text-blue-800 font-medium border border-blue-100">
+                    <i class="fas fa-info-circle text-blue-600 text-lg"></i>
+                    <p>Sorular; AYT Biyoloji konularına uygun ve güncel MEB müfredatı temel alınarak kurgulanmıştır.</p>
+                </div>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full naci-gradient text-white font-bold py-5 rounded-3xl shadow-xl shadow-blue-200 hover:opacity-90 transition active:scale-95 flex items-center justify-center gap-3">
+                SINAVA BAŞLA <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- SECTION 2: SINAV ALANI -->
+        <div id="quiz-screen" class="hidden flex-1 flex flex-col">
+            <header class="flex justify-between items-center mb-6 pt-4">
+                <button onclick="confirmExit()" class="text-slate-400 hover:text-red-500 flex items-center gap-2 font-semibold">
+                    <i class="fas fa-times-circle text-xl"></i> Sınavı Bırak
+                </button>
+                <div class="text-right">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Soru İlerleme</p>
+                    <p class="text-lg font-bold text-blue-700 leading-none"><span id="current-q">1</span> / 25</p>
+                </div>
+            </header>
+
+            <div class="w-full h-2 bg-slate-200 rounded-full mb-8 overflow-hidden">
+                <div id="progress" class="progress-bar h-full bg-blue-600 w-0"></div>
+            </div>
+
+            <div id="question-card" class="glass-card flex-1 p-6 rounded-[2.5rem] flex flex-col shadow-2xl relative overflow-hidden">
+                <div id="q-type-badge" class="absolute top-4 right-6 text-[10px] font-bold bg-blue-100 text-blue-600 px-3 py-1 rounded-full uppercase tracking-tighter"></div>
+
+                <div id="question-content" class="mt-4">
+                    <!-- Dinamik içerik -->
+                </div>
+
+                <div id="feedback" class="mt-6 hidden p-4 rounded-2xl text-sm border-2 animate-pulse">
+                    <!-- Geri bildirim mesajı -->
+                </div>
+
+                <div class="mt-auto pt-6 flex gap-3">
+                    <button id="check-btn" onclick="processAnswer()" class="flex-1 bg-slate-900 text-white font-bold py-4 rounded-2xl hover:bg-black transition">
+                        CEVABI KONTROL ET
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden flex-1 naci-gradient text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2">
+                        SIRADAKİ SORU <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: KARNE & ROZET -->
+        <div id="result-screen" class="hidden flex-1 flex flex-col py-10">
+            <div class="text-center space-y-2 mb-8">
+                <h2 class="text-3xl font-bold">Sınav Karnesi</h2>
+                <p class="text-slate-500 font-medium">Başarı durumun analiz edildi.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-[3rem] text-center space-y-6">
+                <div id="badge-display" class="flex justify-center mb-4"></div>
+                
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-green-50 p-4 rounded-2xl border border-green-100">
+                        <p class="text-2xl font-black text-green-600" id="res-correct">0</p>
+                        <p class="text-[10px] uppercase font-bold text-green-800 tracking-tighter">Doğru</p>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-2xl border border-red-100">
+                        <p class="text-2xl font-black text-red-600" id="res-wrong">0</p>
+                        <p class="text-[10px] uppercase font-bold text-red-800 tracking-tighter">Yanlış</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100">
+                        <p class="text-2xl font-black text-blue-600" id="res-score">%0</p>
+                        <p class="text-[10px] uppercase font-bold text-blue-800 tracking-tighter">Başarı</p>
+                    </div>
+                </div>
+
+                <div id="teacher-comment" class="text-sm p-4 bg-slate-50 rounded-2xl border italic text-slate-600 leading-relaxed"></div>
+
+                <button onclick="location.reload()" class="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold shadow-lg">
+                    TEKRAR BAŞLA
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exit Modal -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden z-50 flex items-center justify-center p-6 text-center">
+        <div class="bg-white rounded-[2rem] p-8 max-w-xs w-full shadow-2xl space-y-6">
+            <i class="fas fa-door-open text-5xl text-red-500"></i>
+            <h3 class="text-xl font-bold">Ayrılıyor musun?</h3>
+            <p class="text-sm text-slate-500">Çıkarsan ilerlemen silinecek. "Kendini Dene" alanında kalmak daha akıllıca!</p>
+            <div class="flex gap-2">
+                <button onclick="closeModal()" class="flex-1 bg-slate-100 py-3 rounded-xl font-bold">DEVAM ET</button>
+                <button onclick="location.reload()" class="flex-1 bg-red-500 text-white py-3 rounded-xl font-bold">ÇIK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questionsPool = [
+            // MCQ (5 Options)
+            { type: 'mcq', q: 'Aşağıdaki hormonlardan hangisi hem mideyi yavaşlatıcı etki yapar hem de pankreası uyarır?', options: ['Gastrin', 'Sekretin', 'Kolesistokinin', 'Adrenalin', 'İnsülin'], correct: 1, note: 'Sekretin, asidik kimusun duodenuma girmesiyle salgılanır ve mideyi inhibe ederken pankreası uyarır.' },
+            { type: 'mcq', q: 'Yağ sindirimi sonucunda oluşan hangi moleküller lenf sistemine geçmeden önce "şilomikron" halini alır?', options: ['Glikoz-Aminoasit', 'Yağ asidi-Gliserol', 'Vitamin B-C', 'Mineraller', 'Su'], correct: 1, note: 'Yağ asidi ve gliserol, epitel hücresinde yeniden birleşip şilomikrona dönüşür ve lenf yoluyla emilir.' },
+            { type: 'mcq', q: 'İnce bağırsak pH değerinin bazik (alkali) olmasını sağlayan temel madde hangisidir?', options: ['Safra Tuzları', 'Bikarbonat İyonları', 'Müsin', 'Amilaz', 'HCI'], correct: 1, note: 'Pankreastan Sekretin etkisiyle salgılanan Bikarbonat iyonları ($HCO_3^-$) ortamı bazikleştirir.' },
+            { type: 'mcq', q: 'Aşağıdaki yapılardan hangisi emilim yüzeyini artırırken mikrovillusları üzerinde taşır?', options: ['Peyer Plakları', 'Villus', 'Wirsung Kanalı', 'Vater Kabarcığı', 'Splenik ven'], correct: 1, note: 'Villuslar makroskopik katlanmalar, mikrovilluslar ise epitel hücrelerinin mikroskobik çıkıntılarıdır.' },
+            { type: 'mcq', q: 'Bağırsaktaki tripsinojen enzimini aktif tripsine dönüştüren "anahtar" enzim hangisidir?', options: ['Maltaz', 'Laktaz', 'Enterokinaz', 'Dipeptidaz', 'Sükraz'], correct: 2, note: 'Enterokinaz ince bağırsak tarafından salgılanır ve protein sindirimini aktif hale getiren ilk adımdır.' },
+
+            // Multi (Checkboxes)
+            { type: 'multi', q: 'İnce bağırsaktan salgılanan ve karbonhidrat sindiriminde rol alan enzimleri seçin:', options: ['Maltaz', 'Laktaz', 'Sükraz', 'Dipeptidaz', 'Dekstrinaz'], correct: [0, 1, 2, 4], note: 'Dipeptidaz protein sindirimine aittir, diğerleri disakkarit ve dekstrinleri parçalar.' },
+            { type: 'multi', q: 'Aşağıdaki maddelerden hangileri "Kan Kılcalları" yoluyla karaciğere taşınır?', options: ['Glikoz', 'Aminoasit', 'Vitamin B', 'Şilomikron', 'Kalsiyum'], correct: [0, 1, 2, 4], note: 'Şilomikronlar büyük oldukları için kan kılcalına giremez, Lenf yoluyla taşınırlar.' },
+            { type: 'multi', q: 'Safra sıvısı ile ilgili hangileri doğrudur?', options: ['Enzim içermez', 'Yağları fiziksel parçalar', 'Hormondur', 'Antiseptiktir', 'Pankreas üretir'], correct: [0, 1, 3], note: 'Safra karaciğerde üretilir, bir salgıdır ve yağları mekanik olarak sindirir.' },
+            { type: 'multi', q: 'Kimyasal sindirim sonucunda oluşan "monomer" maddeleri işaretleyin:', options: ['Glikoz', 'Polipeptit', 'Yağ asidi', 'Trigliserit', 'Aminoasit'], correct: [0, 2, 4], note: 'Polipeptit ve Trigliserit henüz tam parçalanmamış kompleks yapılardır.' },
+            { type: 'multi', q: 'Pankreasın ince bağırsağa gönderdiği "Ekzokrin" salgıları bulun:', options: ['İnsülin', 'Amilaz', 'Lipaz', 'Nükleaz', 'Glukagon'], correct: [1, 2, 3], note: 'İnsülin ve Glukagon hormondur (Endokrin), kana verilir; enzimler ise kanala verilir.' },
+
+            // True/False
+            { type: 'tf', q: 'İnce bağırsak hem enzim hem de hormon salgıladığı için karma bir bezdir.', correct: true, note: 'Doğru! MEB bu tanımı sever: Karma bezdir.' },
+            { type: 'tf', q: 'Selüloz lifleri insan ince bağırsağında epitel hücreleri tarafından emilir.', correct: false, note: 'Selülozu sindiren enzimimiz yoktur, dışkı ile atılır ve mukus salgısını uyarır.' },
+            { type: 'tf', q: 'Karaciğerden gelen Safra kanalı, Wirsung kanalı ile Vater kabarcığında birleşir.', correct: true, note: 'Vater kabarcığı bu iki kanalın ortak döküldüğü noktadır.' },
+            { type: 'tf', q: 'Kolesistokinin hormonu, pankreası enzim salgılaması için uyarır.', correct: true, note: 'Unutma: Sekretin Bikarbonat ($HCO_3$), Kolesistokinin Enzim salgılatır.' },
+            { type: 'tf', q: 'İnce bağırsak emilim yolları düşünüldüğünde, yağ asitleri karaciğere uğradıktan sonra kalbe gider.', correct: false, note: 'Hayır! Yağ asitleri Lenf yoluyla doğrudan Üst Ana Toplardamara, oradan kalbe gider. Karaciğere uğramaz!' },
+
+            // Match
+            { type: 'match', q: 'Substratlar ile onları etkileyen bağırsak enzimlerini eşleştirin.', pairs: [ {l:'Maltoz', r:'Maltaz'}, {l:'Laktoz', r:'Laktaz'}, {l:'Dekstrin', r:'Dekstrinaz'}, {l:'Sükroz', r:'Sükraz'}, {l:'Dipeptit', r:'Dipeptidaz'} ], note: 'Hepsi ince bağırsak öz suyunda bulunan son aşama enzimleridir.' },
+            { type: 'match', q: 'Hormonları ve temel hedef organlarını eşleştirin.', pairs: [ {l:'Gastrin', r:'Mide'}, {l:'Sekretin', r:'Pankreas/Karaciğer'}, {l:'Kolesistokinin', r:'Pankreas/Safra'}, {l:'İnsülin', r:'Tüm vücut'}, {l:'Eritropoietin', r:'Kemik İliği'} ], note: 'Sindirimi kontrol eden bu hormon hiyerarşisi AYTnin kalbidir.' },
+            { type: 'match', q: 'Eşleşen maddeleri bulun.', pairs: [ {l:'Karaciğer', r:'Safra üretimi'}, {l:'Mide', r:'Pepsinojen'}, {l:'İnce Bağırsak', r:'Emilim'}, {l:'Kalın Bağırsak', r:'B-K Vitamini'}, {l:'Tükürük', r:'Lizozim'} ], note: 'Her organın kendine has bir uzmanlık alanı vardır.' },
+            { type: 'match', q: 'Vitamin ve Emilim Yolu eşleşmesi.', pairs: [ {l:'C Vitamini', r:'Kan Kılcalı'}, {l:'A Vitamini', r:'Lenf Kılcalı'}, {l:'B Vitamini', r:'Kapı Toplardamarı'}, {l:'D Vitamini', r:'Peke Sarnıcı'}, {l:'Aminoasit', r:'Karaciğer'} ], note: 'ADEK lenfle, BC ve besinler kanla taşınır.' },
+            { type: 'match', q: 'Enzim ve Ürettiği Organ eşleşmesi.', pairs: [ {l:'Enterokinaz', r:'İnce Bağırsak'}, {l:'Tripsinojen', r:'Pankreas'}, {l:'Pepsinojen', r:'Mide'}, {l:'Amilaz', r:'Tükürük/Pankreas'}, {l:'Lipaz', r:'Pankreas'} ], note: 'Enzimlerin üretim yerlerini karıştırma!' },
+
+            // Order
+            { type: 'order', q: 'Lenf yoluna giren bir yağ damlasının kalbe ulaşma sırasını yapın:', items: ['Lenf Kılcalı', 'Peke Sarnıcı', 'Göğüs Kanalı', 'Sol Köprücük Altı Top.', 'Üst Ana Toplardamar'], note: 'Bu sıralama soru olarak gelme ihtimali en yüksek kısımdır!' },
+            { type: 'order', q: 'Besinlerin sindirim sisteminde izlediği yol:', items: ['Yutak', 'Yemek Borusu', 'Mide', 'Duodenum', 'Jejenum'], note: 'Duodenum onikiparmak, Jejenum boş bağırsaktır.' },
+            { type: 'order', q: 'Karbonhidrat sindirim adımlarını sıralayın:', items: ['Pişmiş Nişasta', 'Maltoz', 'Glikoz', 'Hücreye Giriş', 'Glikoliz'], note: 'Önce sindirim, sonra emilim, sonra solunum.' },
+            { type: 'order', q: 'Protein sindirim enzimlerinin çalışma sırası:', items: ['Pepsin', 'Tripsin', 'Dipeptidaz', 'Aminoasit'], note: 'Proteinler sırasıyla midede, bağırsakta (pankreas enzimiyle) ve bağırsakta (kendi enzimiyle) sindirilir.' },
+            { type: 'order', q: 'Kan yoluyla emilen glikozun kalbe yolu:', items: ['Kapı Toplardamarı', 'Karaciğer', 'Krc. Üstü Top.', 'Alt Ana Toplardamar', 'Sağ Kulakçık'], note: 'Kan yolu emiliminin klasik rotası budur.' }
+        ];
+
+        let shuffledQuestions = [];
+        let currentIdx = 0;
+        let score = { correct: 0, wrong: 0 };
+        let userSelection = null;
+        let firstSelectedItem = null; // Swap işlemi için
+
+        function startQuiz() {
+            shuffledQuestions = [...questionsPool].sort(() => Math.random() - 0.5);
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = shuffledQuestions[currentIdx];
+            const container = document.getElementById('question-content');
+            const typeBadge = document.getElementById('q-type-badge');
+            
+            document.getElementById('current-q').innerText = currentIdx + 1;
+            document.getElementById('progress').style.width = `${((currentIdx + 1) / 25) * 100}%`;
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('check-btn').classList.remove('hidden');
+            userSelection = null;
+            firstSelectedItem = null;
+
+            let html = `<h3 class="text-xl font-bold mb-6 text-slate-800 leading-snug">${q.q}</h3>`;
+
+            if (q.type === 'mcq') {
+                typeBadge.innerText = 'Çoktan Seçmeli';
+                html += `<div class="grid gap-3">`;
+                q.options.forEach((opt, i) => {
+                    html += `<button onclick="selectOption(${i})" class="option-box w-full text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 font-medium text-sm flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-white border flex items-center justify-center font-bold text-xs">${String.fromCharCode(65+i)}</span> ${opt}
+                    </button>`;
+                });
+                html += `</div>`;
+            } else if (q.type === 'multi') {
+                typeBadge.innerText = 'Çoklu Doğru';
+                html += `<div class="grid gap-2">`;
+                q.options.forEach((opt, i) => {
+                    html += `<label class="option-box flex items-center p-4 rounded-2xl border-2 border-slate-100 bg-white cursor-pointer">
+                        <input type="checkbox" class="multi-input hidden" value="${i}" onchange="updateMultiUI(this)">
+                        <div class="custom-check w-6 h-6 border-2 rounded-lg mr-4 flex items-center justify-center transition-all"><i class="fas fa-check text-white text-xs scale-0"></i></div>
+                        <span class="text-sm font-semibold">${opt}</span>
+                    </label>`;
+                });
+                html += `</div>`;
+            } else if (q.type === 'tf') {
+                typeBadge.innerText = 'Doğru mu Yanlış mı?';
+                html += `<div class="flex gap-4">
+                    <button onclick="selectTF(true)" class="option-box flex-1 py-10 rounded-[2rem] border-2 border-green-100 bg-green-50 text-green-700 font-black text-lg">DOĞRU</button>
+                    <button onclick="selectTF(false)" class="option-box flex-1 py-10 rounded-[2rem] border-2 border-red-100 bg-red-50 text-red-700 font-black text-lg">YANLIŞ</button>
+                </div>`;
+            } else if (q.type === 'match' || q.type === 'order') {
+                typeBadge.innerText = q.type === 'match' ? 'Eşleştirme' : 'Sıralama';
+                const items = q.type === 'match' ? q.pairs.map(p => p.r).sort(() => Math.random() - 0.5) : [...q.items].sort(() => Math.random() - 0.5);
+                
+                html += `<div class="space-y-2" id="sortable-list">`;
+                if(q.type === 'match') {
+                    html += `<div class="grid grid-cols-2 gap-2 text-[10px] font-bold text-slate-400 mb-2"><span>SABİT</span><span>EŞLEŞEN (TIKLA-DEĞİŞTİR)</span></div>`;
+                } else {
+                    html += `<div class="text-[10px] font-bold text-slate-400 mb-2">ÖĞELERİ DOĞRU SIRAYA GETİRMEK İÇİN TIKLA</div>`;
+                }
+
+                items.forEach((item, i) => {
+                    html += `<div onclick="handleSelectionSwap(this)" class="draggable-item p-4 bg-white border-2 border-slate-200 rounded-2xl text-sm font-bold flex items-center justify-between transition-all cursor-pointer">
+                        ${q.type === 'match' ? `<span class="text-blue-600 bg-blue-50 px-2 py-1 rounded-lg mr-2 text-[10px] w-24 text-center">${q.pairs[i].l}</span> <i class="fas fa-exchange-alt text-slate-300 mx-2"></i>` : ''}
+                        <span class="flex-1 text-right">${item}</span>
+                    </div>`;
+                });
+                html += `</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Tıkla-Değiştir Mantığı (Mobil Dostu)
+        function handleSelectionSwap(el) {
+            if (firstSelectedItem === null) {
+                firstSelectedItem = el;
+                el.classList.add('selected-item');
+            } else if (firstSelectedItem === el) {
+                el.classList.remove('selected-item');
+                firstSelectedItem = null;
+            } else {
+                const q = shuffledQuestions[currentIdx];
+                if (q.type === 'match') {
+                    const firstText = firstSelectedItem.querySelector('span:last-child').innerText;
+                    const secondText = el.querySelector('span:last-child').innerText;
+                    firstSelectedItem.querySelector('span:last-child').innerText = secondText;
+                    el.querySelector('span:last-child').innerText = firstText;
+                } else {
+                    const firstContent = firstSelectedItem.innerHTML;
+                    firstSelectedItem.innerHTML = el.innerHTML;
+                    el.innerHTML = firstContent;
+                }
+                firstSelectedItem.classList.remove('selected-item');
+                firstSelectedItem = null;
+            }
+        }
+
+        function selectOption(idx) {
+            userSelection = idx;
+            document.querySelectorAll('.option-box').forEach((el, i) => {
+                el.classList.toggle('border-blue-500', i === idx);
+                el.classList.toggle('bg-blue-50', i === idx);
+            });
+        }
+
+        function selectTF(val) {
+            userSelection = val;
+            document.querySelectorAll('.option-box').forEach((el, i) => {
+                const isTrueBtn = i === 0;
+                el.classList.toggle('border-blue-500', isTrueBtn === val);
+            });
+        }
+
+        function updateMultiUI(input) {
+            const box = input.closest('.option-box');
+            const check = box.querySelector('.custom-check');
+            const icon = check.querySelector('i');
+            if(input.checked) {
+                check.classList.add('bg-blue-500', 'border-blue-500');
+                icon.classList.remove('scale-0');
+            } else {
+                check.classList.remove('bg-blue-500', 'border-blue-500');
+                icon.classList.add('scale-0');
+            }
+        }
+
+        function processAnswer() {
+            const q = shuffledQuestions[currentIdx];
+            let isCorrect = false;
+            const feedbackEl = document.getElementById('feedback');
+            const checkBtn = document.getElementById('check-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            if (q.type === 'mcq') {
+                if (userSelection === null) return;
+                isCorrect = (userSelection === q.correct);
+                document.querySelectorAll('.option-box')[q.correct].classList.add('correct');
+                if(!isCorrect) document.querySelectorAll('.option-box')[userSelection].classList.add('wrong');
+            } else if (q.type === 'tf') {
+                if (userSelection === null) return;
+                isCorrect = (userSelection === q.correct);
+                document.querySelectorAll('.option-box')[q.correct ? 0 : 1].classList.add('correct');
+                if(!isCorrect) document.querySelectorAll('.option-box')[userSelection ? 0 : 1].classList.add('wrong');
+            } else if (q.type === 'multi') {
+                const selected = Array.from(document.querySelectorAll('.multi-input:checked')).map(i => parseInt(i.value));
+                isCorrect = selected.length === q.correct.length && selected.every(v => q.correct.includes(v));
+                document.querySelectorAll('.option-box').forEach((box, i) => {
+                    if(q.correct.includes(i)) box.classList.add('correct');
+                    else if(selected.includes(i)) box.classList.add('wrong');
+                });
+            } else if (q.type === 'order') {
+                const currentOrder = Array.from(document.querySelectorAll('.draggable-item')).map(el => el.innerText.trim());
+                isCorrect = currentOrder.every((val, i) => val === q.items[i]);
+                document.querySelectorAll('.draggable-item').forEach((el, i) => {
+                    el.classList.add(el.innerText.trim() === q.items[i] ? 'correct' : 'wrong');
+                });
+            } else if (q.type === 'match') {
+                const currentList = Array.from(document.querySelectorAll('.draggable-item')).map(el => el.querySelector('span:last-child').innerText.trim());
+                isCorrect = currentList.every((val, i) => val === q.pairs[i].r);
+                document.querySelectorAll('.draggable-item').forEach((el, i) => {
+                    const studentText = el.querySelector('span:last-child').innerText.trim();
+                    el.classList.add(studentText === q.pairs[i].r ? 'correct' : 'wrong');
+                });
+            }
+
+            if(isCorrect) score.correct++; else score.wrong++;
+
+            feedbackEl.innerHTML = `<p class="font-bold uppercase tracking-widest text-[10px] mb-1">${isCorrect ? 'Tebrikler!' : 'Dikkat Et!'}</p>
+                                    <p class="${isCorrect ? 'text-green-800' : 'text-red-800'} font-medium"><b>Öğretmen Notu:</b> ${q.note}</p>`;
+            feedbackEl.classList.remove('hidden');
+            feedbackEl.classList.add(isCorrect ? 'bg-green-50' : 'bg-red-50', isCorrect ? 'border-green-200' : 'border-red-200');
+            checkBtn.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+            const questionArea = document.getElementById('question-content');
+            questionArea.querySelectorAll('button, input, .draggable-item').forEach(el => {
+                el.onclick = null;
+                el.style.pointerEvents = 'none';
+            });
+        }
+
+        function nextQuestion() {
+            currentIdx++;
+            if (currentIdx < shuffledQuestions.length) renderQuestion();
+            else showResults();
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            const ratio = (score.correct / shuffledQuestions.length) * 100;
+            document.getElementById('res-correct').innerText = score.correct;
+            document.getElementById('res-wrong').innerText = score.wrong;
+            document.getElementById('res-score').innerText = `%${Math.round(ratio)}`;
+            const badgeBox = document.getElementById('badge-display');
+            const commentBox = document.getElementById('teacher-comment');
+            if(ratio >= 90) {
+                badgeBox.innerHTML = '<div class="relative"><i class="fas fa-crown text-6xl text-yellow-500 badge-active"></i><p class="mt-2 font-bold text-yellow-600 uppercase text-xs tracking-widest">SİNDİRİM KRALI</p></div>';
+                commentBox.innerText = "Muazzam! İnce bağırsağın tüm sırlarına hakimsin. Villuslar seninle gurur duyuyor!";
+            } else if(ratio >= 70) {
+                badgeBox.innerHTML = '<div class="relative"><i class="fas fa-star text-6xl text-blue-500 badge-active"></i><p class="mt-2 font-bold text-blue-600 uppercase text-xs tracking-widest">USTA ANALİZCİ</p></div>';
+                commentBox.innerText = "Harika bir performans. Birkaç küçük teknik detayı (emilim yolları gibi) tekrar edersen kusursuz olacaksın.";
+            } else {
+                badgeBox.innerHTML = '<div class="relative"><i class="fas fa-book-open text-6xl text-slate-400 badge-active"></i><p class="mt-2 font-bold text-slate-500 uppercase text-xs tracking-widest">ÇALIŞMAYA DEVAM</p></div>';
+                commentBox.innerText = "Gayretin güzel ama ince bağırsak hormonlarının hiyerarşisine ve lenf dolaşımına bir kez daha bakmalısın. Pes etme!";
+            }
+        }
+
+        function confirmExit() { document.getElementById('modal-overlay').classList.remove('hidden'); }
+        function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+    </script>
+</body>
+</html>
